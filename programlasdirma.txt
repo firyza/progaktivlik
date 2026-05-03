@@ -1,0 +1,102 @@
+using System;
+using System.Collections.Generic;
+class Product
+{
+	private string Name;
+    private string Color;
+    private double Size;
+    private DateTime LastDate;
+    
+    public string getName(){
+    return Name;}
+    public void setName(string Name){
+    this.Name=Name;
+    }
+    public string getColor(){
+    return Color;}
+    public void setColor(string Color){
+    this.Color=Color;
+    }
+    public double getSize(){
+    return Size;}
+    public void setSize(double Size){
+    this.Size=Size;
+    }
+    public DateTime getLastDate(){
+    return LastDate;}
+    public void setLastdate(DateTime LastDate){
+    this.LastDate=LastDate;
+    }
+    public string getData(){
+    return "Name: " + Name + ", Color: " + Color + ", Size: " + Size + ", Date: " + LastDate; }
+    
+        static void Main(string[] args)
+    {
+      Console.WriteLine("Hello World!");
+    }
+    
+}
+
+
+
+
+
+
+
+Database class
+
+class DataBase
+{
+    protected List<Product> products = new List<Product>();
+
+(əlavə et)
+
+    public void Add(Product p)
+    {
+        products.Add(p);
+    }
+
+( sil)
+
+    public void Remove(string name)
+    {
+       products.RemoveAll(p => p.getName() == name);
+    }
+
+(dəyiş)
+
+    public void Update(string name, string newColor)
+    {
+        foreach (var p in products)
+        {
+            if (p.getName() == name)
+            {
+                p.setColor(newColor);
+            }
+        }
+    }
+
+(çap et)
+
+    public void PrintAll()
+    {
+        foreach (var p in products)
+        {
+            Console.WriteLine(p.getData());
+        }
+    }
+
+( axtarmaq)
+
+    public Product Search(string name)
+    {
+        foreach (var p in products)
+        {
+            if (p.getName() == name)
+            {
+                return p;
+            }
+        }
+        return null;
+    }
+}
